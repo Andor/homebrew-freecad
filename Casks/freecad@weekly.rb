@@ -32,7 +32,7 @@ cask "freecad@weekly" do
   end
 
   conflicts_with cask: "freecad"
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "FreeCAD.app"
 
