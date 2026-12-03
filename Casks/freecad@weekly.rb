@@ -1,32 +1,40 @@
 cask "freecad@weekly" do
-  arch arm: "arm64", intel: "intel-x86_64"
+  arch arm: "arm64", intel: "x86_64"
 
   on_arm do
-    version "2026.10.14"
-    sha256 "815a5088a86818e4d1befc1818a3ab6d3fe29d66ec717d4f54b36f21ac407f83"
-    url "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-#{version}/FreeCAD_weekly-#{version}-macOS11-#{arch}.dmg",
-      verified: "github.com/FreeCAD/FreeCAD/"
+    if MacOS.version >= :sequoia
+      version "2026.12.02"
+      sha256 "e08e25957b137bc38e0fcda2cd7d6971a8cf434a39d8120b637da1f1b8991085"
+
+      url "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-#{version}/FreeCAD_weekly-#{version}-macOS15-#{arch}.dmg"
+    else
+      version "2026.12.02"
+      sha256 "f20d03fcf9758e029fcab818d905763adcf9dc7c0abc3a0b3c38e80d5597b0ce"
+
+      url "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-#{version}/FreeCAD_weekly-#{version}-macOS11-#{arch}.dmg"
+    end
   end
   on_intel do
-    version "2026.10.14"
-    sha256 "80b57286938233d271d06123692f186c6495c70039dd5b2845fb7cea99aa2389"
-    url "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-#{version}/FreeCAD_weekly-#{version}-macOS10-#{arch}.dmg",
-      verified: "github.com/FreeCAD/FreeCAD/"
+    version "2026.12.02"
+    sha256 "7c3c018b1e9f67c6a622aa12504063a903ef128d1e4cbb68be1414db429b2140"
+
+    url "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-#{version}/FreeCAD_weekly-#{version}-macOS10-#{arch}.dmg"
   end
 
-  name "FreeCAD"
-  desc "3D parametric modeller"
+  name "FreeCAD Weekly"
+  desc "3D parametric modeller (weekly development build)"
   homepage "https://www.freecad.org/"
 
-  depends_on macos: :ventura
+  livecheck do
+    url "https://github.com/FreeCAD/FreeCAD/releases"
+    regex(/weekly[._-]v?(\d+(?:\.\d+)+)/i)
+    strategy :github_releases
+  end
 
-  app "FreeCAD.app", target: "FreeCAD-weekly.app"
+  conflicts_with cask: "freecad"
+  depends_on macos: ">= :big_sur"
 
-  # postflight do
-  #   system_command "/usr/bin/xattr",
-  #                  args: ["-rd", "com.apple.quarantine", "#{appdir}/FreeCAD-weekly.app"],
-  #                  sudo: false
-  # end
+  app "FreeCAD.app"
 
   zap trash: [
     "~/Library/Application Support/FreeCAD",
