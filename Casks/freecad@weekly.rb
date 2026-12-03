@@ -31,10 +31,9 @@ cask "freecad@weekly" do
     strategy :github_releases
   end
 
-  conflicts_with cask: "freecad"
   depends_on macos: :big_sur
 
-  app "FreeCAD.app"
+  app "FreeCAD.app", target: "FreeCAD Weekly.app"
 
   zap trash: [
     "~/Library/Application Support/FreeCAD",
